@@ -62,7 +62,31 @@ footer{padding:45px 20px;background:#eee3d1}
 footer .script{font-size:38px}
 button{font-family:Montserrat,sans-serif}
 #musicBtn{position:fixed;right:18px;bottom:18px;border:1px solid #c6a15b;background:#fffdf8;color:#9b753a;border-radius:50%;width:48px;height:48px;font-size:18px;z-index:5}
+.envelope {
+    overflow: visible;
+    transform-style: preserve-3d;
+}
 
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 58%;
+    inset: auto;
+    background: linear-gradient(135deg, #f8e8c9, #e8d8b9);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 1s ease;
+    backface-visibility: hidden;
+    z-index: 5;
+}
+
+.envelope-wrap.opened .envelope:before {
+    transform: rotateX(180deg);
+}
 </style>
 
 </head>
