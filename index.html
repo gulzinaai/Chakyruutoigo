@@ -1,1 +1,181 @@
 
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3e9">
+<title>Нурбек & Айтурган — Үйлөнүү тою</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f3e9;color:#51402f;font-family:Montserrat,sans-serif;text-align:center}
+section{padding:65px 22px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500}
+.script{font-family:"Great Vibes",cursive;color:#a78042}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:35px 20px;background:linear-gradient(#f8f3e9dd,#f8f3e9ee),url("IMG_9679.jpeg") center/cover}
+.small{letter-spacing:4px;font-size:11px;text-transform:uppercase}
+.hero h1{font-size:clamp(48px,13vw,76px);line-height:1;margin:20px 0 10px}
+.hero .date{font-size:15px;letter-spacing:3px;margin-top:25px}
+.gold-line{width:75px;height:1px;background:#c6a15b;margin:25px auto}
+.envelope-wrap{perspective:1000px;margin:30px auto;width:min(310px,85vw);height:205px;cursor:pointer}
+.envelope{position:relative;width:100%;height:100%;background:#e8d8b9;border:1px solid #c6a15b;box-shadow:0 15px 35px #8a6b382b;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d4bd91 50%,#f3e8d4 51%);clip-path:polygon(0 0,100% 0,50% 65%)}
+.envelope:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:70%;background:linear-gradient(35deg,#d9c39b,#f2e6d0);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.seal{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff8e8,#c6a15b);border:2px solid #b48b4b;color:#8b642c;display:grid;place-items:center;font-family:"Great Vibes";font-size:29px;box-shadow:0 3px 10px #0002}
+.open-note{font-size:12px;letter-spacing:2px;color:#9b753a}
+.invitation{display:none;animation:appear 1s ease}
+.invitation.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.paper{max-width:650px;margin:auto;background:#fffdf8;border:1px solid #ddc99e;padding:45px 25px;box-shadow:0 10px 35px #7a60301a}
+.paper h2{font-size:43px;margin:12px 0}
+.paper p{font-size:14px;line-height:1.9}
+.names{font-family:"Great Vibes";font-size:48px;color:#a78042;margin:20px 0}
+.date-large{font-family:"Cormorant Garamond";font-size:32px;color:#9b753a;letter-spacing:3px}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.countdown div{min-width:65px;padding:12px 8px;border:1px solid #d8c397;background:#fffaf1}
+.countdown strong{display:block;font-family:"Cormorant Garamond";font-size:28px;font-weight:500;color:#9b753a}
+.countdown span{font-size:9px;letter-spacing:1px}
+.section-title{font-family:"Great Vibes";font-size:43px;color:#a78042;margin:0 0 12px}
+.details{max-width:600px;margin:auto;line-height:2;font-size:14px}
+.program{max-width:500px;margin:25px auto 0;text-align:left}
+.program div{padding:15px;border-bottom:1px solid #dfd0ad;display:flex;gap:20px}
+.program b{color:#a78042;min-width:65px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:650px;margin:25px auto}
+.gallery img{width:100%;height:230px;object-fit:cover;border:5px solid #fffdf8;box-shadow:0 4px 14px #0001}
+.gallery img:first-child{grid-column:span 2;height:300px}
+.map-button{display:inline-block;margin-top:20px;padding:14px 28px;border:1px solid #b58b4c;color:#8c682f;text-decoration:none;letter-spacing:1px;font-size:12px}
+footer{padding:45px 20px;background:#eee3d1}
+footer .script{font-size:38px}
+button{font-family:Montserrat,sans-serif}
+#musicBtn{position:fixed;right:18px;bottom:18px;border:1px solid #c6a15b;background:#fffdf8;color:#9b753a;border-radius:50%;width:48px;height:48px;font-size:18px;z-index:5}
+@media(max-width:400px){.paper{padding:35px 18px}.gallery img{height:180px}.gallery img:first-child{height:240px}}
+</style>
+</head>
+
+<body>
+
+<section class="hero" id="start">
+  <div class="small">Сиздерди үйлөнүү тоюбузга чакырабыз</div>
+  <h1 class="script">Нурбек <span style="font-size:30px">&</span> Айтурган</h1>
+  <div class="gold-line"></div>
+  <div class="small">25 ДЕКАБРЬ 2026</div>
+
+  <div class="envelope-wrap" onclick="openInvitation()">
+    <div class="envelope">
+      <div class="seal">Н&A</div>
+    </div>
+  </div>
+  <div class="open-note">✧ ЧАКЫРУУНУ АЧУУ ҮЧҮН КОНВЕРТТИ БАСЫҢЫЗ ✧</div>
+</section>
+
+<div class="invitation" id="invitation">
+
+<section>
+  <div class="paper">
+    <div class="small">Урматтуу коногубуз!</div>
+    <div class="names">Нурбек & Айтурган</div>
+    <div class="gold-line"></div>
+    <h2>Тойго чакырабыз!</h2>
+    <p>
+      Сиздерди жашообуздагы эң бактылуу күндөрдүн бири —
+      үйлөнүү тоюбуздун урматтуу коногу болууга чакырабыз.
+      Бул кубанычтуу күнү сиздер менен бирге болуу биз үчүн чоң сыймык.
+    </p>
+    <div class="date-large">25 · 12 · 2026</div>
+    <p>Жума күнү · Саат 18:00</p>
+    <div class="countdown">
+      <div><strong id="days">00</strong><span>КҮН</span></div>
+      <div><strong id="hours">00</strong><span>СААТ</span></div>
+      <div><strong id="minutes">00</strong><span>МҮНӨТ</span></div>
+      <div><strong id="seconds">00</strong><span>СЕКУНД</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Той программасы</h2>
+  <div class="gold-line"></div>
+  <div class="program">
+    <div><b>18:00</b><span>Кечки салат жана конокторду тосуп алуу</span></div>
+    <div><b>19:00</b><span>Тойдун салтанаттуу бөлүгү</span></div>
+    <div><b>20:00</b><span>Куттуктоолор жана көңүл ачуу</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Биздин көз ирмемдер</h2>
+  <div class="gold-line"></div>
+  <div class="gallery">
+    <img src="IMG_9679.jpeg" alt="Нурбек жана Айтурган">
+    <img src="IMG_9680.jpeg" alt="Эсте каларлык көз ирмем">
+    <img src="IMG_9681.jpeg" alt="Сүйүү символу">
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Той өтүүчү жай</h2>
+  <div class="gold-line"></div>
+  <div class="details">
+    <h2>Кафе «Жетиген»</h2>
+    <p>Шекафтар айылы</p>
+    <p>25-декабрь 2026-жыл, саат 18:00</p>
+    <a class="map-button" href="https://www.google.com/maps/search/?api=1&query=Кафе+Жетиген+Шекафтар" target="_blank">КАРТАДАН КӨРҮҮ</a>
+  </div>
+</section>
+
+<footer>
+  <div class="small">Сиздерди күтүү менен</div>
+  <div class="script" style="font-size:45px">Нурбек & Айтурган</div>
+  <div class="gold-line"></div>
+  <p>Урматыбыз менен<br><b>Кутман & Нургүл</b></p>
+</footer>
+
+</div>
+
+<audio id="weddingMusic" src="music.mp3" preload="auto" loop></audio>
+<button id="musicBtn" onclick="toggleMusic()" aria-label="Музыканы башкаруу">♫</button>
+
+<script>
+let opened=false;
+const music=document.getElementById("weddingMusic");
+
+function openInvitation(){
+  document.getElementById("invitation").classList.add("show");
+  opened=true;
+  music.play().then(()=>{
+    document.getElementById("musicBtn").textContent="Ⅱ";
+  }).catch(()=>{
+    document.getElementById("musicBtn").textContent="♫";
+  });
+  document.getElementById("invitation").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleMusic(){
+  if(music.paused){
+    music.play().then(()=>document.getElementById("musicBtn").textContent="Ⅱ").catch(()=>{});
+  }else{
+    music.pause();
+    document.getElementById("musicBtn").textContent="♫";
+  }
+}
+
+function updateCountdown(){
+  const target=new Date("2026-12-25T18:00:00+06:00").getTime();
+  const now=Date.now();
+  let diff=target-now;
+  if(diff<0)diff=0;
+  document.getElementById("days").textContent=Math.floor(diff/86400000);
+  document.getElementById("hours").textContent=Math.floor((diff%86400000)/3600000);
+  document.getElementById("minutes").textContent=Math.floor((diff%3600000)/60000);
+  document.getElementById("seconds").textContent=Math.floor((diff%60000)/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
