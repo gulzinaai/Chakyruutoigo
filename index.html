@@ -53,6 +53,15 @@ footer .script{font-size:38px}
 button{font-family:Montserrat,sans-serif}
 #musicBtn{position:fixed;right:18px;bottom:18px;border:1px solid #c6a15b;background:#fffdf8;color:#9b753a;border-radius:50%;width:48px;height:48px;font-size:18px;z-index:5}
 @media(max-width:400px){.paper{padding:35px 18px}.gallery img{height:180px}.gallery img:first-child{height:240px}}
+  .envelope-wrap.opened {
+  animation: envelopeOpen 0.9s ease forwards;
+}
+
+@keyframes envelopeOpen {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08) rotateX(12deg); }
+  100% { transform: scale(0.7); opacity: 0; }
+}
 </style>
 </head>
 
@@ -65,7 +74,8 @@ button{font-family:Montserrat,sans-serif}
   <div class="small">25 ДЕКАБРЬ 2026</div>
 
   <div class="envelope-wrap" onclick="openInvitation()">
-    <div class="envelope">
+    <div class="envelope" id="envelope">
+  
       <div class="seal">Н&A</div>
     </div>
   </div>
@@ -144,14 +154,17 @@ let opened=false;
 const music=document.getElementById("weddingMusic");
 
 function openInvitation(){
-  document.getElementById("invitation").classList.add("show");
-  opened=true;
-  music.play().then(()=>{
-    document.getElementById("musicBtn").textContent="Ⅱ";
-  }).catch(()=>{
-    document.getElementById("musicBtn").textContent="♫";
-  });
-  document.getElementById("invitation").scrollIntoView({behavior:"smooth"});
+  const envelope = document.querySelector(".envelope-wrap");
+  envelope.classList.add("opened");
+
+  music.play().catch(()=>{});
+
+  setTimeout(()=>{
+    document.getElementById("invitation").classList.add("show");
+    document.getElementById("invitation").scrollIntoView({
+      behavior:"smooth"
+    });
+  }, 900);
 }
 
 function toggleMusic(){
