@@ -27,6 +27,16 @@ h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500}
 .envelope:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:70%;background:linear-gradient(35deg,#d9c39b,#f2e6d0);clip-path:polygon(0 100%,50% 0,100% 100%)}
 .seal{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff8e8,#c6a15b);border:2px solid #b48b4b;color:#8b642c;display:grid;place-items:center;font-family:"Great Vibes";font-size:29px;box-shadow:0 3px 10px #0002}
 .open-note{font-size:12px;letter-spacing:2px;color:#9b753a}
+  .envelope:before {
+  transform-origin: top center;
+  transition: transform 1s ease;
+  backface-visibility: hidden;
+  z-index: 3;
+}
+
+.envelope-wrap.opened .envelope:before {
+  transform: rotateX(180deg);
+}
 .invitation{display:none;animation:appear 1s ease}
 .invitation.show{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
@@ -52,17 +62,7 @@ footer{padding:45px 20px;background:#eee3d1}
 footer .script{font-size:38px}
 button{font-family:Montserrat,sans-serif}
 #musicBtn{position:fixed;right:18px;bottom:18px;border:1px solid #c6a15b;background:#fffdf8;color:#9b753a;border-radius:50%;width:48px;height:48px;font-size:18px;z-index:5}
-@media (max-width:600px) {
-  .envelope {
-    transform-origin: top center;
-    transition: transform 1s ease, opacity 1s ease;
-  }
 
-  .envelope-wrap.opened .envelope {
-    transform: rotateX(120deg);
-    opacity: 0;
-  }
-}
 </style>
 
 </head>
