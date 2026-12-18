@@ -156,17 +156,14 @@ let opened=false;
 const music=document.getElementById("weddingMusic");
 
 function openInvitation(){
-  const envelope = document.querySelector(".envelope-wrap");
-  envelope.classList.add("opened");
+    const envelope = document.querySelector(".envelope-wrap");
+    envelope.classList.add("opened");
 
-  music.play().catch(()=>{});
+    music.play().catch(()=>{});
 
-  setTimeout(()=>{
-    document.getElementById("invitation").classList.add("show");
-    document.getElementById("invitation").scrollIntoView({
-      behavior:"smooth"
-    });
-  }, 900);
+    setTimeout(()=>{
+        document.getElementById("invitation").classList.add("show");
+    }, 1200);
 }
 
 function toggleMusic(){
