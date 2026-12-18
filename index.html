@@ -52,16 +52,27 @@ footer{padding:45px 20px;background:#eee3d1}
 footer .script{font-size:38px}
 button{font-family:Montserrat,sans-serif}
 #musicBtn{position:fixed;right:18px;bottom:18px;border:1px solid #c6a15b;background:#fffdf8;color:#9b753a;border-radius:50%;width:48px;height:48px;font-size:18px;z-index:5}
-@media(max-width:400px){.paper{padding:35px 18px}.gallery img{height:180px}.gallery img:first-child{height:240px}}
-  .envelope-wrap.opened {
+@media(max-width:600px){.paper{padding:35px 18px}.gallery img{height:180px}.gallery img:first-child{height:240px}}
+  .envelope-wrap.opened .envelope {
   animation: envelopeOpen 0.9s ease forwards;
+  transform-origin: center;
 }
 
 @keyframes envelopeOpen {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.08) rotateX(12deg); }
-  100% { transform: scale(0.7); opacity: 0; }
+  0% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05) rotateX(15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.85) rotateX(25deg);
+    opacity: 0;
+  }
 }
+  }
 </style>
 </head>
 
